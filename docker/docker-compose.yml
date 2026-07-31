@@ -1,0 +1,63 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - automation
+
+  odoo:
+    image: odoo:19
+    container_name: odoo19
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "${ODOO_PORT}:8069"
+    volumes:
+      - ../my_modules:/mnt/extra-addons
+      - ../odoo.conf:/etc/odoo/odoo.conf
+    networks:
+      - automation
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT}:5678"
+    environment:
+      # - N8N_HOST=localhost
+      # - N8N_PORT=5678
+      # - N8N_SECURE_COOKIE=false
+      # - WEBHOOK_URL=http://localhost:${N8N_PORT}
+      # - TZ=Asia/Dhaka
+      - N8N_HOST=instrument-serves-mitchell-oaks.trycloudflare.com
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_SECURE_COOKIE=false
+      - WEBHOOK_URL=https://instrument-serves-mitchell-oaks.trycloudflare.com 
+      - TZ=Asia/Dhaka
+
+    volumes:
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - odoo
+    networks:
+      - automation
+
+networks:
+  automation:
+
+volumes:
+  postgres_data:
+  n8n_data:

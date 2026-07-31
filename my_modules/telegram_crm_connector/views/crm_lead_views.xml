@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_telegram" model="ir.ui.view">
+        <field name="name">crm.lead.form.telegram.ai</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Telegram AI" name="telegram_ai">
+                    <group>
+                        <group string="Conversation">
+                            <field name="x_telegram_chat_id"/>
+                            <field name="x_telegram_username"/>
+                            <field name="x_telegram_message_id"/>
+                            <field name="x_last_message_time"/>
+                            <field name="x_ai_lead_score"/>
+                        </group>
+                        <group string="Collected Information">
+                            <field name="x_mobile"/>
+                            <field name="x_product_interest"/>
+                            <field name="x_customer_requirement"/>
+                            <field name="x_customer_budget"/>
+                            <field name="x_required_timeline"/>
+                            <field name="x_customer_location"/>
+                            <field name="x_preferred_contact_time"/>
+                        </group>
+                    </group>
+                    <group string="AI Summary &amp; Handoff">
+                        <field name="x_ai_summary" nolabel="1" colspan="2"/>
+                        <field name="x_handoff_reason"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+ 
+    <!-- "Leads" list view (Leads menu). Odoo 19's real external id here is
+         crm.crm_case_tree_view_leads (there is no crm.crm_lead_view_tree /
+         crm.crm_lead_view_list - that id does not exist and breaks install).
+         This list view has no expected_revenue field, so we anchor on
+         "phone", which exists in both list views. -->
+    <record id="crm_lead_view_list_telegram_leads" model="ir.ui.view">
+        <field name="name">crm.lead.list.telegram.ai.leads</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <field name="phone" position="after">
+                <field name="x_mobile" optional="hide"/>
+                <field name="x_telegram_chat_id" optional="show"/>
+                <field name="x_telegram_username" optional="hide"/>
+                <field name="x_ai_lead_score" optional="hide"/>
+            </field>
+        </field>
+    </record>
+ 
+    <!-- "Opportunities" / pipeline list view. Real external id is
+         crm.crm_case_tree_view_oppor. -->
+    <record id="crm_lead_view_list_telegram_oppor" model="ir.ui.view">
+        <field name="name">crm.lead.list.telegram.ai.oppor</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <field name="phone" position="after">
+                <field name="x_mobile" optional="hide"/>
+                <field name="x_telegram_chat_id" optional="show"/>
+                <field name="x_telegram_username" optional="hide"/>
+                <field name="x_ai_lead_score" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>
