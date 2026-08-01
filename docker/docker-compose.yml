@@ -39,11 +39,11 @@ services:
       # - N8N_SECURE_COOKIE=false
       # - WEBHOOK_URL=http://localhost:${N8N_PORT}
       # - TZ=Asia/Dhaka
-      - N8N_HOST=instrument-serves-mitchell-oaks.trycloudflare.com
+      - N8N_HOST=feature-exploring-viking-rosa.trycloudflare.com
       - N8N_PORT=5678
       - N8N_PROTOCOL=https
       - N8N_SECURE_COOKIE=false
-      - WEBHOOK_URL=https://instrument-serves-mitchell-oaks.trycloudflare.com 
+      - WEBHOOK_URL=https://feature-exploring-viking-rosa.trycloudflare.com 
       - TZ=Asia/Dhaka
 
     volumes:
